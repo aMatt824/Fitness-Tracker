@@ -35,3 +35,25 @@ export async function createActivity(token, activity) {
     throw Error(result.message);
   }
 }
+
+export async function deleteActivity(id, token){
+  if(!token){
+    throw Error("Log in to delete!");
+  }
+  const response = await fetch(API + "/activities/{$id}", {
+    method: "DELETE",
+    headers:{
+      Authorization: "Bearer" + token,
+    },
+  });
+  if (!response.ok){
+  const result = await response.json();
+  throw Error(result.message);
+}
+
+return true;
+}
+
+
+
+
